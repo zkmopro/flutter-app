@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 
-import 'package:mopro_flutter_bindings/src/rust/third_party/mopro_example_app.dart';
+import 'package:mopro_flutter_bindings/src/rust/third_party/test_e2e.dart';
 import 'package:mopro_flutter_bindings/src/rust/frb_generated.dart';
 
 Future<void> main() async {
@@ -29,7 +29,7 @@ class _MyAppState extends State<MyApp> with SingleTickerProviderStateMixin {
   bool? _noirValid;
   bool? _gnarkValid;
   bool isProving = false;
-  Exception? _error;
+  Object? _error;
   late TabController _tabController;
 
   // Controllers to handle user input
@@ -123,7 +123,7 @@ class _MyAppState extends State<MyApp> with SingleTickerProviderStateMixin {
                             circuitInputs: inputs,
                             proofLib: ProofLib
                                 .arkworks); // DO NOT change the proofLib if you don't build for rapidsnark
-                      } on Exception catch (e) {
+                      } catch (e) {
                         print("Error: $e");
                         proofResult = null;
                         setState(() {
@@ -165,17 +165,11 @@ class _MyAppState extends State<MyApp> with SingleTickerProviderStateMixin {
                             proofResult: proofResult!,
                             proofLib: ProofLib
                                 .arkworks); // DO NOT change the proofLib if you don't build for rapidsnark
-                      } on Exception catch (e) {
+                      } catch (e) {
                         print("Error: $e");
                         valid = false;
                         setState(() {
                           _error = e;
-                        });
-                      } on TypeError catch (e) {
-                        print("Error: $e");
-                        valid = false;
-                        setState(() {
-                          _error = Exception(e.toString());
                         });
                       }
 
@@ -266,7 +260,7 @@ class _MyAppState extends State<MyApp> with SingleTickerProviderStateMixin {
                           pkPath: pkPath,
                           circuitInputs: inputs,
                         );
-                      } on Exception catch (e) {
+                      } catch (e) {
                         print("Error: $e");
                         halo2ProofResult = null;
                         setState(() {
@@ -309,17 +303,11 @@ class _MyAppState extends State<MyApp> with SingleTickerProviderStateMixin {
                             proof: proofResult!.proof,
                             publicInput: proofResult.inputs,
                           );
-                      } on Exception catch (e) {
+                      } catch (e) {
                         print("Error: $e");
                         valid = false;
                         setState(() {
                           _error = e;
-                        });
-                      } on TypeError catch (e) {
-                        print("Error: $e");
-                        valid = false;
-                        setState(() {
-                          _error = Exception(e.toString());
                         });
                       }
 
@@ -458,7 +446,7 @@ class _MyAppState extends State<MyApp> with SingleTickerProviderStateMixin {
                             onChain: onChain,
                             vk: _noirVerificationKey!,
                             lowMemoryMode: lowMemoryMode);
-                      } on Exception catch (e) {
+                      } catch (e) {
                         print("Error: $e");
                         noirProofResult = null;
                         setState(() {
@@ -514,17 +502,11 @@ class _MyAppState extends State<MyApp> with SingleTickerProviderStateMixin {
                           vk: vk,
                           lowMemoryMode: lowMemoryMode,
                         );
-                      } on Exception catch (e) {
+                      } catch (e) {
                         print("Error: $e");
                         valid = false;
                         setState(() {
                           _error = e;
-                        });
-                      } on TypeError catch (e) {
-                        print("Error: $e");
-                        valid = false;
-                        setState(() {
-                          _error = Exception(e.toString());
                         });
                       }
 
@@ -624,7 +606,7 @@ class _MyAppState extends State<MyApp> with SingleTickerProviderStateMixin {
                           pkPath: pkPath,
                           witnessJson: witnessJson,
                         );
-                      } on Exception catch (e) {
+                      } catch (e) {
                         print("Error: $e");
                         gnarkProofResult = null;
                         setState(() {
@@ -674,7 +656,7 @@ class _MyAppState extends State<MyApp> with SingleTickerProviderStateMixin {
                           vkPath: vkPath,
                           proofResult: proofResult,
                         );
-                      } on Exception catch (e) {
+                      } catch (e) {
                         print("Error: $e");
                         valid = false;
                         setState(() {
